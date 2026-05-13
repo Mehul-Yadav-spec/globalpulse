@@ -238,6 +238,41 @@ export const SOURCE_TIERS: Record<string, number> = {
   'ArXiv AI': 4,
   'AI News': 4,
   'Layoffs News': 4,
+
+  // Tier 1 - India Government & Regulators
+  'RBI Press Releases': 1,
+  'RBI Notifications': 1,
+  'SEBI Press Releases': 1,
+  'PIB India': 1,
+  'MeitY India': 1,
+  'NSE India': 1,
+  'BSE India': 1,
+
+  // Tier 2 - India Business Wire & Major Outlets
+  'Mint': 2,
+  'Mint Markets': 2,
+  'Mint Money': 2,
+  'Mint Industry': 2,
+  'Economic Times': 2,
+  'ET Markets': 2,
+  'ET Tech': 2,
+  'BusinessLine': 2,
+  'Moneycontrol': 2,
+  'Moneycontrol Markets': 2,
+  'BQ Prime': 2,
+  'CNBC TV18': 2,
+  'Business Standard': 2,
+  'Financial Express': 2,
+
+  // Tier 3 - India Specialty
+  'Inc42': 3,
+  'The Ken': 3,
+  'Entrackr': 3,
+  'MediaNama': 3,
+  'Bar & Bench': 3,
+  'PRS Legislative': 3,
+  'India Policy Watch': 3,
+  'India National': 3,
 };
 
 export function getSourceTier(sourceName: string): number {
@@ -320,6 +355,18 @@ export const SOURCE_TYPES: Record<string, SourceType> = {
   'This Week in Startups': 'tech', 'The Twenty Minute VC': 'tech',
   'Hard Fork (NYT)': 'tech', 'Pivot (Vox)': 'tech', 'Stratechery': 'tech',
   'Benedict Evans': 'tech', 'How I Built This': 'tech', 'Masters of Scale': 'tech',
+
+  // India sources
+  'RBI Press Releases': 'gov', 'RBI Notifications': 'gov', 'SEBI Press Releases': 'gov',
+  'PIB India': 'gov', 'MeitY India': 'gov', 'NSE India': 'gov', 'BSE India': 'gov',
+  'Mint': 'market', 'Mint Markets': 'market', 'Mint Money': 'market', 'Mint Industry': 'market',
+  'Economic Times': 'market', 'ET Markets': 'market', 'ET Tech': 'tech',
+  'BusinessLine': 'market', 'Moneycontrol': 'market', 'Moneycontrol Markets': 'market',
+  'BQ Prime': 'market', 'CNBC TV18': 'market', 'Business Standard': 'market',
+  'Financial Express': 'market',
+  'Inc42': 'tech', 'The Ken': 'mainstream', 'Entrackr': 'tech',
+  'MediaNama': 'tech', 'Bar & Bench': 'mainstream',
+  'PRS Legislative': 'intel', 'India Policy Watch': 'intel', 'India National': 'mainstream',
 };
 
 export function getSourceType(sourceName: string): SourceType {
@@ -562,6 +609,40 @@ const FULL_FEEDS: Record<string, Feed[]> = {
     { name: 'CNA', url: rss('https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml') },
     { name: 'MIIT (China)', url: railwayRss('https://rsshub.app/gov/miit/zcjd'), lang: 'zh' },
     { name: 'MOFCOM (China)', url: railwayRss('https://rsshub.app/gov/mofcom/article/xwfb'), lang: 'zh' },
+  ],
+  india: [
+    // ===== Markets & Finance (heaviest weight) =====
+    { name: 'Mint', url: rss('https://www.livemint.com/rss/news'), lang: 'en' },
+    { name: 'Mint Markets', url: rss('https://www.livemint.com/rss/markets'), lang: 'en' },
+    { name: 'Mint Money', url: rss('https://www.livemint.com/rss/money'), lang: 'en' },
+    { name: 'Mint Industry', url: rss('https://www.livemint.com/rss/industry'), lang: 'en' },
+    { name: 'Economic Times', url: rss('https://economictimes.indiatimes.com/rssfeedstopstories.cms'), lang: 'en' },
+    { name: 'ET Markets', url: rss('https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms'), lang: 'en' },
+    { name: 'ET Tech', url: rss('https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms'), lang: 'en' },
+    { name: 'BusinessLine', url: rss('https://www.thehindubusinessline.com/feeder/default.rss'), lang: 'en' },
+    { name: 'Moneycontrol', url: rss('https://www.moneycontrol.com/rss/latestnews.xml'), lang: 'en' },
+    { name: 'Moneycontrol Markets', url: rss('https://www.moneycontrol.com/rss/marketreports.xml'), lang: 'en' },
+    { name: 'Business Standard', url: rss('https://www.business-standard.com/rss/latest.rss'), lang: 'en' },
+    { name: 'Financial Express', url: rss('https://www.financialexpress.com/feed/'), lang: 'en' },
+    { name: 'BQ Prime', url: rss('https://news.google.com/rss/search?q=site:bqprime.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    { name: 'CNBC TV18', url: rss('https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml'), lang: 'en' },
+    // ===== Government & Regulators =====
+    { name: 'RBI Press Releases', url: rss('https://www.rbi.org.in/pressreleases_rss.xml'), lang: 'en' },
+    { name: 'RBI Notifications', url: rss('https://www.rbi.org.in/notifications_rss.xml'), lang: 'en' },
+    { name: 'SEBI Press Releases', url: rss('https://news.google.com/rss/search?q=site:sebi.gov.in+when:7d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    { name: 'PIB India', url: rss('https://news.google.com/rss/search?q=site:pib.gov.in+when:2d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    { name: 'MeitY India', url: rss('https://news.google.com/rss/search?q=site:meity.gov.in+OR+%22Ministry+of+Electronics+and+Information+Technology%22+when:7d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    { name: 'NSE India', url: rss('https://news.google.com/rss/search?q=site:nseindia.com+OR+%22NSE+circular%22+when:2d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    // ===== Tech / D2C / Startups =====
+    { name: 'Inc42', url: rss('https://inc42.com/feed/'), lang: 'en' },
+    { name: 'Entrackr', url: rss('https://entrackr.com/feed/'), lang: 'en' },
+    { name: 'MediaNama', url: rss('https://www.medianama.com/feed/'), lang: 'en' },
+    { name: 'The Ken', url: rss('https://news.google.com/rss/search?q=site:the-ken.com+when:3d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    // ===== Policy & Legal =====
+    { name: 'Bar & Bench', url: rss('https://www.barandbench.com/feed'), lang: 'en' },
+    { name: 'PRS Legislative', url: rss('https://news.google.com/rss/search?q=site:prsindia.org+when:7d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
+    // ===== General / Wire =====
+    { name: 'India National', url: rss('https://news.google.com/rss/search?q=India+(economy+OR+policy+OR+SEBI+OR+RBI+OR+budget)+when:1d&hl=en-IN&gl=IN&ceid=IN:en'), lang: 'en' },
   ],
   energy: [
     { name: 'Oil & Gas', url: rss('https://news.google.com/rss/search?q=(oil+price+OR+OPEC+OR+"natural+gas"+OR+pipeline+OR+LNG)+when:2d&hl=en-US&gl=US&ceid=US:en') },
